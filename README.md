@@ -22,6 +22,7 @@ IndoNLU SmSA: https://github.com/indobenchmark/indonlu/tree/master/dataset/smsa_
 ## Dokumen
 - Desain: `docs/superpowers/specs/2026-12-02-sentimen-smsa-design.md`
 - Rencana dan alur Git: `docs/PLAN.md`
+- PRD implementasi (kontrak modul dan kriteria selesai): `docs/PRD.md`
 - Proposal: `docs/proposal.md` (salinan Google Docs ada di Drive pemilik repo)
 - Kerangka laporan: `docs/report_skeleton.md` (versi kerja ada di Google Docs)
 - `docs/CONTRIBUTIONS.md`: tabel dan log kontribusi anggota
