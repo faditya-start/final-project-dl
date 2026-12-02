@@ -23,6 +23,8 @@ Satu entri per ID eksperimen (E0 sampai E7), termasuk yang gagal atau tidak memb
 - 2026-12-02, normalisasi slang: pemetaan mentah Kamus Alay mengubah hanya 0,53% token di train dan banyak yang keliru (`bca`→`baca`, `to`→`tapi`, `in`→`ini`, `it`→`itu`, `kaya`→`kayak`, `sma`→`sama`). `SlangNormalizer` kini melewati token < 3 karakter dan daftar `SLANG_EXCLUDE` (src/config.py). E1 dijalankan ulang; hasil dengan leksikon mentah disimpan di `results/runs_archive/E1_rawlexicon_seed*.json` sebagai pembanding. Semua run slang (E1, E4, E7) harus memakai normalizer versi ini.
 - 2026-12-02, `env.git_dirty_src` ditambahkan ke JSON hasil agar terlihat bila kode `src/` belum di-commit saat run.
 - 2026-12-02, kategori analisis kesalahan di notebook 04 diganti: `kategori_otomatis` (heuristik) dan `kategori_manual` (diisi manual untuk laporan).
+- 2026-12-02, `E4_seed42.json` dari run IndoBERT lama dipindah ke `results/runs_archive/E4_rawlexicon_seed42.json` karena memakai leksikon slang mentah. E4 sampai E7 harus dijalankan penuh (3 seed) dengan normalizer terbaru.
+- 2026-12-02, notebook 03 tidak lagi memaksa mode offline; model dimuat dari cache lokal dan diunduh bila belum ada, sehingga bisa dijalankan di mesin anggota lain.
 
 ## Entri
 (belum ada eksperimen)
