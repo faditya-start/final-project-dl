@@ -12,19 +12,19 @@ Koordinator: Daffa Aditya Putra Ellyas
 
 ## Pendahuluan
 
-Analisis sentimen pada teks berbahasa Indonesia sulit karena kata tidak baku, singkatan, salah ketik, dan sumber daya berlabel yang terbatas. Model urutan dari nol seperti BiLSTM harus mempelajari seluruh representasi bahasa dari data kecil, sedangkan IndoBERT sudah dilatih pada korpus Indo4B. Laporan ini mengukur secara terkontrol seberapa besar manfaat model pretrained dan dua modifikasi (normalisasi kata tidak baku dan pembobotan kelas) pada klasifikasi sentimen tiga kelas.
+Analisis sentimen pada teks berbahasa Indonesia sulit karena kata tidak baku, singkatan, salah ketik, dan sumber daya berlabel yang terbatas. Pretraining pada teks informal terbukti membantu (Koto dkk., 2021), dan normalisasi leksikal menjadi tugas tersendiri (van der Goot dkk., 2021). Model urutan dari nol seperti BiLSTM harus mempelajari seluruh representasi bahasa dari data kecil, sedangkan IndoBERT sudah dilatih pada korpus Indo4B. Laporan ini mengukur secara terkontrol seberapa besar manfaat model pretrained dan dua modifikasi (normalisasi kata tidak baku dan pembobotan kelas) pada klasifikasi sentimen tiga kelas.
 
 **Rumusan masalah dan pertanyaan eksperimen**
 - RQ1: Seberapa besar peningkatan macro-F1 fine-tuning IndoBERT dibanding baseline BiLSTM dari nol?
 - RQ2: Apakah normalisasi kata tidak baku meningkatkan performa, dan apakah pengaruhnya berbeda antar model?
-- RQ3: Apakah class-weighted loss meningkatkan macro-F1, khususnya pada kelas netral?
+- RQ3: Apakah class-weighted loss meningkatkan macro-F1, khususnya pada kelas netral? (Henning dkk., 2023; Liu dkk., 2025: hasil pembobotan tidak selalu lebih baik dari cross-entropy.)
 
 **Kontribusi:** (1) protokol evaluasi terkontrol dengan tiga seed dan split tetap, (2) studi pengaruh normalisasi slang dan pembobotan kelas pada dua keluarga model, (3) analisis kesalahan per kelas. [Sesuaikan setelah hasil ada.]
 
 ## Dataset dan Metodologi
 
 ### Dataset
-SmSA dari benchmark IndoNLU (Wilie dkk., 2020). URL: https://github.com/indobenchmark/indonlu/tree/master/dataset/smsa_doc-sentiment-prosa. Tiga kelas (positive, neutral, negative). Berkas resmi: train 11.000, valid 1.260, test 500 dengan label disamarkan. Data berlabel gabungan 12.260 (positif 58,3%, negatif 31,2%, netral 10,4%). Teks sudah lowercase dan dipisah spasi; median 28 kata, maksimum 110 kata. [ISI: jumlah duplikat yang dibuang, lisensi final.]
+SmSA dari benchmark IndoNLU (dipakai juga oleh Winata dkk., 2023). URL: https://github.com/indobenchmark/indonlu/tree/master/dataset/smsa_doc-sentiment-prosa. Tiga kelas (positive, neutral, negative). Berkas resmi: train 11.000, valid 1.260, test 500 dengan label disamarkan. Data berlabel gabungan 12.260 (positif 58,3%, negatif 31,2%, netral 10,4%). Teks sudah lowercase dan dipisah spasi; median 28 kata, maksimum 110 kata. [ISI: jumlah duplikat yang dibuang, lisensi final.]
 
 ### Pembagian data
 Gabungan train dan valid dibagi stratified 80/10/10 dengan seed 42 setelah duplikat dibuang: [ISI jumlah akhir] train, validation, test. Label test resmi tidak dapat dipakai, sehingga hasil tidak sebanding dengan leaderboard IndoNLU. Vocab, bobot kelas, dan statistik normalisasi dihitung hanya dari train. [ISI tabel distribusi label per split.]
@@ -35,12 +35,12 @@ Gabungan train dan valid dibagi stratified 80/10/10 dengan seed 42 setelah dupli
 - Sumber kode referensi dan bagian yang diadaptasi: [ISI dari docs/SOURCES.md].
 
 ### Modifikasi
-1. Normalisasi kata tidak baku dengan Kamus Alay (Salsabila dkk., 2018). Cakupan: [ISI persen token berubah].
+1. Normalisasi kata tidak baku dengan Kamus Alay (https://github.com/nasalsabila/kamus-alay). Cakupan: [ISI persen token berubah].
 2. Class-weighted loss dengan bobot N / (K x n_c) dari train.
 3. Strategi fine-tuning: encoder dibekukan (E6).
 
 ### Rancangan eksperimen
-[ISI tabel E0 sampai E7 dari proposal.] Setiap konfigurasi dijalankan dengan seed 42, 43, 44. Metrik utama macro-F1, pendamping accuracy, F1 per kelas, confusion matrix. Selisih kunci dilengkapi paired bootstrap 95% CI.
+[ISI tabel E0 sampai E7 dari proposal.] Setiap konfigurasi dijalankan dengan seed 42, 43, 44 karena fine-tuning BERT bervariasi antar seed (Mosbach dkk., 2021). Metrik utama macro-F1, pendamping accuracy, F1 per kelas, confusion matrix. Selisih kunci dilengkapi paired bootstrap 95% CI.
 
 ## Hasil dan Pembahasan
 
@@ -63,7 +63,7 @@ Gabungan train dan valid dibagi stratified 80/10/10 dengan seed 42 setelah dupli
 [ISI confusion matrix, 30 kesalahan per model dalam kategori: netral tertukar, negasi atau sarkasme, sentimen campuran, slang, label meragukan.]
 
 ### Keterbatasan
-[ISI: split buatan sendiri, test kecil, tiga seed, satu dataset, hanya dua keluarga model, kualitas kamus slang.]
+[ISI: split acak buatan sendiri (cenderung optimistis, Søgaard dkk., 2021), test kecil, tiga seed, satu dataset, hanya dua keluarga model, kualitas kamus slang.]
 
 ## Kesimpulan dan Pekerjaan Lanjutan
 
@@ -79,11 +79,7 @@ Gabungan train dan valid dibagi stratified 80/10/10 dengan seed 42 setelah dupli
 
 ## Daftar Pustaka
 
-1. Wilie, B., dkk. (2020). IndoNLU: Benchmark and Resources for Evaluating Indonesian Natural Language Understanding. AACL-IJCNLP 2020, 843-857. https://aclanthology.org/2020.aacl-main.85
-2. Purwarianti, A., & Crisdayanti, I. A. P. A. (2019). Improving Bi-LSTM Performance for Indonesian Sentiment Analysis Using Paragraph Vector. ICAICTA 2019.
-3. Salsabila, N. A., Winatmoko, Y. A., Septiandri, A. A., & Jamal, A. (2018). Colloquial Indonesian Lexicon. IALP 2018. https://github.com/nasalsabila/kamus-alay
-4. Devlin, J., Chang, M.-W., Lee, K., & Toutanova, K. (2019). BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding. NAACL 2019.
-5. Model: https://huggingface.co/indobenchmark/indobert-base-p1
+
 
 ## Lampiran
 
