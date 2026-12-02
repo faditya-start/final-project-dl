@@ -1,6 +1,6 @@
 # Pengaruh Model Pretrained, Normalisasi Kata Tidak Baku, dan Pembobotan Kelas pada Klasifikasi Sentimen Teks Bahasa Indonesia: Perbandingan BiLSTM dan IndoBERT pada Dataset SmSA
 
-Daffa Aditya Putra Ellyas (2410511150), Riziq Hafid Apriyanto (2410511100), Jilan Atrida Wavi (NIM perlu dikonfirmasi)
+Daffa Aditya Putra Ellyas (2410511150), Riziq Hafid Apriyanto (2410511140), Jilan Atrida Wavi (2410511134)
 
 Koordinator: Daffa Aditya Putra Ellyas
 

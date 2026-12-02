@@ -5,8 +5,8 @@ Koordinator: Daffa Aditya Putra Ellyas (diasumsikan, konfirmasi bila berbeda).
 | Anggota | NIM | Kontribusi teknis | Bukti kontribusi |
 |---|---|---|---|
 | Daffa Aditya Putra Ellyas | 2410511150 | EDA, dedup, split data, modul normalisasi slang, baseline BiLSTM (E0 sampai E2) | `notebooks/01_eda_split.ipynb`, `notebooks/02_bilstm.ipynb`, `src/normalize.py`, commit, log |
-| Riziq Hafid Apriyanto | 2410511100 | Fine-tuning IndoBERT (E3 sampai E7), pengaturan memori GPU | `notebooks/03_indobert.ipynb`, commit, log |
-| Jilan Atrida Wavi | 2410511100 (perlu dikonfirmasi, sama dengan Riziq) | Fungsi evaluasi bersama, bootstrap, analisis kesalahan, visualisasi, tabel hasil | `src/evaluate.py`, `notebooks/04_analysis.ipynb`, `results/` |
+| Riziq Hafid Apriyanto | 2410511140 | Fine-tuning IndoBERT (E3 sampai E7), pengaturan memori GPU | `notebooks/03_indobert.ipynb`, commit, log |
+| Jilan Atrida Wavi | 2410511134 | Fungsi evaluasi bersama, bootstrap, analisis kesalahan, visualisasi, tabel hasil | `src/evaluate.py`, `notebooks/04_analysis.ipynb`, `results/` |
 
 ## Pembagian bagian laporan
 | Bagian | Penulis utama | Peninjau |

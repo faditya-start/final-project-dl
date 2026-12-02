@@ -79,7 +79,7 @@ Opsi B disimpan sebagai pekerjaan lanjutan bila waktu tersisa.
 | OOM di GPU 6 GB | batch 8 + gradient accumulation 2, fp16, max_len lebih kecil |
 | Normalisasi slang merusak makna | catat contoh keliru, jadikan bahan analisis (hasil negatif tetap valid) |
 | Beda hasil antar seed besar | tampilkan mean, std, dan CI; jangan klaim selisih kecil |
-| NIM anggota tidak konsisten | konfirmasi sebelum proposal dikumpulkan |
+| NIM anggota tidak konsisten | sudah dikonfirmasi 2026-12-02 |
 | Lisensi dataset ambigu | verifikasi di folder dataset dan catat |
 
 ## Diserahkan ke pelaksana

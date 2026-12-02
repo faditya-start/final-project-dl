@@ -2,7 +2,7 @@
 
 Final Project Deep Learning. Repo ini berisi proposal, notebook, hasil eksperimen, dan dokumentasi kontribusi.
 
-**Anggota:** Daffa Aditya Putra Ellyas (2410511150, koordinator), Riziq Hafid Apriyanto (2410511100), Jilan Atrida Wavi (NIM perlu dikonfirmasi).
+**Anggota:** Daffa Aditya Putra Ellyas (2410511150, koordinator), Riziq Hafid Apriyanto (2410511140), Jilan Atrida Wavi (2410511134).
 
 ## Masalah
 Klasifikasi sentimen (positif / netral / negatif) pada teks berbahasa Indonesia yang informal (slang, singkatan, typo).

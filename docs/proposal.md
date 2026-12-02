@@ -7,8 +7,8 @@
 | Nama | NIM | Peran |
 |---|---|---|
 | Daffa Aditya Putra Ellyas | 2410511150 | Koordinator |
-| Riziq Hafid Apriyanto | 2410511100 | Anggota |
-| Jilan Atrida Wavi | 2410511100 (perlu dikonfirmasi, sama dengan anggota lain) | Anggota |
+| Riziq Hafid Apriyanto | 2410511140 | Anggota |
+| Jilan Atrida Wavi | 2410511134 | Anggota |
 
 ## 2. Latar Belakang dan Rumusan Masalah
 
