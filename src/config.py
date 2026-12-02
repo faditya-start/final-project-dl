@@ -20,6 +20,30 @@ FIGURES_DIR = RESULTS_DIR / "figures"
 
 INDOBERT_MODEL = "indobenchmark/indobert-base-p1"
 
+# Slang normalization guards. Kamus Alay maps many short or ambiguous tokens wrongly
+# (e.g. "bca" -> "baca" although BCA is a bank, "to"/"in"/"it" are English words).
+# Rule 1: skip any token shorter than SLANG_MIN_LEN characters.
+# Rule 2: skip the tokens below. They were found by inspecting the 70 most frequent
+# mappings in the TRAIN split only (val/test were not used) and checking their contexts.
+SLANG_MIN_LEN = 3
+SLANG_EXCLUDE = frozenset(
+    {
+        "bca",      # bank name, not "baca"
+        "pan",      # party acronym (PAN), not "kapan"
+        "say",      # name/abbreviation, not "sayang"
+        "sam",      # name
+        "see",      # English word
+        "sma",      # senior high school, not "sama"
+        "kaya",     # standard word ("rich"), not "kayak"
+        "nampak",   # standard word, wrongly mapped to "menampak"
+        "ngapain",  # wrongly mapped to "mengapai"
+        "minta",    # standard word, mapping only changes morphology
+        "dah",      # short for "sudah", wrongly mapped to "deh"
+        "yam",      # ambiguous
+        "jk",       # ambiguous abbreviation
+    }
+)
+
 BILSTM_DEFAULTS = {
     "model": "bilstm",
     "emb_dim": 300,

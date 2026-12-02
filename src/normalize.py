@@ -1,12 +1,25 @@
 from collections import Counter
+from collections.abc import Iterable
 from pathlib import Path
 import pandas as pd
 
+from src.config import SLANG_EXCLUDE, SLANG_MIN_LEN
+
 
 class SlangNormalizer:
-    """Normalize Indonesian slang tokens using Kamus Alay lexicon."""
+    """Normalize Indonesian slang tokens using Kamus Alay lexicon.
 
-    def __init__(self, lexicon_csv: str | Path):
+    Tokens shorter than ``min_slang_len`` and tokens in ``exclude`` are never replaced,
+    because the lexicon maps many short or ambiguous tokens wrongly (see src/config.py).
+    Pass ``min_slang_len=1`` and ``exclude=()`` to get the raw lexicon behaviour.
+    """
+
+    def __init__(
+        self,
+        lexicon_csv: str | Path,
+        min_slang_len: int = SLANG_MIN_LEN,
+        exclude: Iterable[str] = SLANG_EXCLUDE,
+    ):
         df = pd.read_csv(lexicon_csv)
         df = df.dropna(subset=["slang", "formal"])
         df["slang"] = df["slang"].astype(str).str.strip()
@@ -14,6 +27,10 @@ class SlangNormalizer:
 
         # Keep only entries where formal != slang and neither is empty
         df = df[(df["slang"] != "") & (df["formal"] != "") & (df["slang"] != df["formal"])]
+
+        # Drop short or explicitly excluded slang tokens
+        excluded = set(exclude)
+        df = df[(df["slang"].str.len() >= min_slang_len) & (~df["slang"].isin(excluded))]
 
         # If a slang has multiple rows, pick the most frequent formal mapping
         counts = df.groupby(["slang", "formal"]).size().reset_index(name="cnt")
