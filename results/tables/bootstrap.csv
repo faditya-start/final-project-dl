@@ -1,0 +1,22 @@
+pair,description,seed,mean_diff,ci95_low,ci95_high,significant_95
+E3 vs E0,RQ1: IndoBERT vs BiLSTM,42,0.0899,0.062,0.1173,True
+E3 vs E0,RQ1: IndoBERT vs BiLSTM,43,0.0604,0.0337,0.088,True
+E3 vs E0,RQ1: IndoBERT vs BiLSTM,44,0.0722,0.049,0.0974,True
+E4 vs E3,RQ2: Slang pada IndoBERT,42,-0.009,-0.0222,0.0036,False
+E4 vs E3,RQ2: Slang pada IndoBERT,43,-0.0013,-0.017,0.0141,False
+E4 vs E3,RQ2: Slang pada IndoBERT,44,-0.0036,-0.0162,0.0073,False
+E1 vs E0,RQ2: Slang pada BiLSTM,42,0.0128,-0.0095,0.0342,False
+E1 vs E0,RQ2: Slang pada BiLSTM,43,-0.0267,-0.0519,-0.0014,True
+E1 vs E0,RQ2: Slang pada BiLSTM,44,-0.0085,-0.0306,0.016,False
+E5 vs E3,RQ3: Weighted loss pada IndoBERT,42,-0.0065,-0.02,0.0068,False
+E5 vs E3,RQ3: Weighted loss pada IndoBERT,43,-0.0003,-0.0176,0.0167,False
+E5 vs E3,RQ3: Weighted loss pada IndoBERT,44,-0.0075,-0.0222,0.007,False
+E2 vs E0,RQ3: Weighted loss pada BiLSTM,42,0.0097,-0.0117,0.0304,False
+E2 vs E0,RQ3: Weighted loss pada BiLSTM,43,-0.0267,-0.044,-0.0085,True
+E2 vs E0,RQ3: Weighted loss pada BiLSTM,44,0.0108,-0.0071,0.0292,False
+E6 vs E3,Frozen vs Full IndoBERT,42,-0.0374,-0.0609,-0.0127,True
+E6 vs E3,Frozen vs Full IndoBERT,43,-0.0242,-0.0478,-0.001,True
+E6 vs E3,Frozen vs Full IndoBERT,44,-0.0347,-0.0565,-0.0135,True
+E7 vs E3,Slang + Weighted pada IndoBERT,42,-0.0029,-0.0188,0.0137,False
+E7 vs E3,Slang + Weighted pada IndoBERT,43,0.0151,0.0025,0.0281,True
+E7 vs E3,Slang + Weighted pada IndoBERT,44,-0.0075,-0.0221,0.0057,False
