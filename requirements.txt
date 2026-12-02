@@ -1,7 +1,12 @@
+# PyTorch dipasang terpisah dengan wheel CUDA (lihat README, bagian Setup)
 torch
 transformers
+accelerate
 datasets
 scikit-learn
 pandas
+numpy
 matplotlib
 seaborn
+tqdm
+jupyter
