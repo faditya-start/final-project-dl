@@ -55,6 +55,7 @@ class SlangNormalizer:
 - Sumber: `colloquial-indonesian-lexicon.csv` dari Kamus Alay (kolom `slang,formal,In-dictionary,...`; baca dengan pandas karena ada kolom ber-kutip dan berkoma). Simpan salinannya di `data/raw/` (tidak di-commit) dan cek lisensi sebelum redistribusi.
 - Pencocokan: token hasil `text.split()` persis (teks sudah lowercase dan berspasi). Ganti hanya bila token ada di kamus dan `formal != slang`.
 - Satu slang punya beberapa baris: ambil `formal` yang paling sering. **[keputusan asisten]**
+- Token lebih pendek dari 3 karakter dan daftar `SLANG_EXCLUDE` di `src/config.py` tidak diganti. Alasannya: pemetaan mentah Kamus Alay salah untuk banyak token pendek atau ambigu (misalnya `bca`→`baca`, `to`→`tapi`, `in`→`ini`). Daftar dibuat dengan memeriksa 70 pemetaan paling sering di train saja. `SlangNormalizer(..., min_slang_len=1, exclude=())` memberi perilaku mentah untuk perbandingan.
 - Jangan ubah token tanda baca atau angka. Jangan melakukan stemming atau menghapus stopword.
 - Leksikon eksternal, bukan dipelajari dari data, jadi aman diterapkan sama ke train, val, dan test.
 - Keluaran yang dicatat untuk laporan: persen token berubah per split, 20 pemetaan paling sering, dan 20 pemetaan yang menurut Anda keliru.
@@ -63,7 +64,7 @@ class SlangNormalizer:
 - Tokenisasi `split()`. Token khusus `<pad>=0`, `<unk>=1`. Hanya token dengan frekuensi >= 2 di train. Panjang maksimum 128 token (potong di akhir). **[keputusan asisten]**; ganti bila EDA menunjukkan persentil 95 jauh di bawah itu.
 
 ### 5.3 `models.py`
-- `BiLSTMClassifier(vocab_size, emb_dim=300, hidden=128, layers=1, dropout=0.3, n_classes=3)`: Embedding (padding_idx=0, acak, ikut dilatih) -> BiLSTM -> max-pooling atas waktu dengan masking pad -> dropout -> Linear. Embedding tidak diinisialisasi dari pretrained (itu akan mengaburkan perbandingan RQ1).
+- `BiLSTMClassifier(vocab_size, emb_dim=300, hidden=128, layers=1, dropout=0.3, n_classes=3)`: Embedding (padding_idx=0, acak, ikut dilatih) -> BiLSTM dengan `pack_padded_sequence` (agar hasil tidak bergantung pada panjang padding) -> max-pooling atas waktu dengan masking pad -> dropout -> Linear. Embedding tidak diinisialisasi dari pretrained (itu akan mengaburkan perbandingan RQ1).
 - `build_indobert(freeze_encoder: bool)`: `AutoModelForSequenceClassification.from_pretrained("indobenchmark/indobert-base-p1", num_labels=3)`. Bila `freeze_encoder`, set `requires_grad=False` untuk semua parameter `bert.*`; hanya `classifier` yang dilatih (E6).
 
 ### 5.4 `train.py`
@@ -126,7 +127,7 @@ Setiap notebook: tulis sumber data dan kode referensi di sel awal, tampilkan kon
 1. Tabel utama: E0 sampai E7, macro-F1 dan accuracy (mean +- std atas 3 seed), plus F1 per kelas.
 2. Pasangan kunci dengan `bootstrap_diff` pada seed 42 dan, sebagai pengecekan, pada seed lain: E3 vs E0, E4 vs E3, E1 vs E0, E5 vs E3, E2 vs E0, E6 vs E3, E7 vs E3.
 3. Confusion matrix E0 dan E3 (seed 42).
-4. Analisis kesalahan: ambil 30 prediksi salah acak (seed tetap) untuk E0 dan E3, beri kategori manual: netral tertukar, negasi/sarkasme, sentimen campuran, pengaruh slang, label meragukan. Simpan di `results/tables/error_analysis.csv` dengan kolom `id,model,true,pred,kategori,catatan`.
+4. Analisis kesalahan: ambil 30 prediksi salah acak (seed tetap) untuk E0 dan E3, beri kategori manual: netral tertukar, negasi/sarkasme, sentimen campuran, pengaruh slang, label meragukan. Simpan di `results/tables/error_analysis.csv` dengan kolom `id,model,true,pred,teks,kategori_otomatis,kategori_manual,catatan`. `kategori_otomatis` hanya heuristik kata kunci sebagai bantuan; laporan memakai `kategori_manual` yang diisi setelah membaca tiap kalimat.
 5. Normalisasi: untuk kalimat yang prediksinya berubah antara E3 dan E4, tampilkan contoh yang membaik dan yang memburuk.
 
 ## 8. Kebutuhan non-fungsional

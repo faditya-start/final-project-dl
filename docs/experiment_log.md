@@ -18,5 +18,11 @@ Satu entri per ID eksperimen (E0 sampai E7), termasuk yang gagal atau tidak memb
 ## Catatan setup
 - 2026-12-02: label test SmSA resmi disamarkan, dicek langsung pada berkas. Split dibuat sendiri (lihat design doc). Dikerjakan: Daffa.
 
+## Catatan perubahan kode
+- 2026-12-02, perbaikan BiLSTM: `BiLSTMClassifier` sekarang memakai `pack_padded_sequence`. Pada versi lama logit berubah sekitar 0,04 hanya karena panjang padding (arah mundur LSTM membaca pad lebih dulu, dan panjang pad berbeda antar split). E0, E1, E2 dijalankan ulang (3 seed). Hasil E0 sampai E2 sebelum perbaikan ada di riwayat git (commit 80c0b69). E3 tidak terpengaruh.
+- 2026-12-02, normalisasi slang: pemetaan mentah Kamus Alay mengubah hanya 0,53% token di train dan banyak yang keliru (`bca`→`baca`, `to`→`tapi`, `in`→`ini`, `it`→`itu`, `kaya`→`kayak`, `sma`→`sama`). `SlangNormalizer` kini melewati token < 3 karakter dan daftar `SLANG_EXCLUDE` (src/config.py). E1 dijalankan ulang; hasil dengan leksikon mentah disimpan di `results/runs_archive/E1_rawlexicon_seed*.json` sebagai pembanding. Semua run slang (E1, E4, E7) harus memakai normalizer versi ini.
+- 2026-12-02, `env.git_dirty_src` ditambahkan ke JSON hasil agar terlihat bila kode `src/` belum di-commit saat run.
+- 2026-12-02, kategori analisis kesalahan di notebook 04 diganti: `kategori_otomatis` (heuristik) dan `kategori_manual` (diisi manual untuk laporan).
+
 ## Entri
 (belum ada eksperimen)
