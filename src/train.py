@@ -6,6 +6,8 @@ import numpy as np
 import torch
 from sklearn.metrics import f1_score
 
+from src.config import ROOT_DIR
+
 
 def set_seed(seed: int) -> None:
     """Set random seed for Python, NumPy, and PyTorch (CPU and CUDA)."""
@@ -20,9 +22,23 @@ def set_seed(seed: int) -> None:
 def get_env_info() -> dict:
     """Collect runtime environment metadata for run JSON."""
     git_commit = "unknown"
+    git_dirty = None
     try:
         git_commit = (
-            subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], stderr=subprocess.DEVNULL)
+            subprocess.check_output(
+                ["git", "rev-parse", "--short", "HEAD"], stderr=subprocess.DEVNULL, cwd=ROOT_DIR
+            )
+            .decode("utf-8")
+            .strip()
+        )
+        # True when tracked source files differ from HEAD, so the commit hash alone
+        # does not identify the code that produced the run.
+        git_dirty = bool(
+            subprocess.check_output(
+                ["git", "status", "--porcelain", "--untracked-files=no", "--", "src"],
+                stderr=subprocess.DEVNULL,
+                cwd=ROOT_DIR,
+            )
             .decode("utf-8")
             .strip()
         )
@@ -34,6 +50,7 @@ def get_env_info() -> dict:
         "cuda": torch.version.cuda or "none",
         "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu",
         "git_commit": git_commit,
+        "git_dirty_src": git_dirty,
     }
 
 
