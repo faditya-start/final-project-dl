@@ -27,4 +27,4 @@ Satu entri per ID eksperimen (E0 sampai E7), termasuk yang gagal atau tidak memb
 - 2026-12-02, notebook 03 tidak lagi memaksa mode offline; model dimuat dari cache lokal dan diunduh bila belum ada, sehingga bisa dijalankan di mesin anggota lain.
 
 ## Entri
-(belum ada eksperimen)
+Ringkasan hasil E0 sampai E7 ada di `results/tables/main.csv` dan `docs/report_keypoints.md`.
